@@ -31,3 +31,9 @@ export async function addAuthToken<T>(
 
   return response.json() as Promise<T>;
 }
+
+export function extractShortId(shortUrl: string): string {
+  const url = new URL(shortUrl);
+  const parts = url.pathname.split('/');
+  return parts[parts.length - 1];
+}

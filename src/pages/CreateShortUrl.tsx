@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { getShortUrl } from '../api/urlApi';
+import { extractShortId } from '../api/utils';
 
 export default function CreateShortUrl() {
   const [url, setUrl] = useState('');
@@ -18,7 +19,12 @@ export default function CreateShortUrl() {
     try {
       const response = await getShortUrl({ url });
       console.log('Short Url Resp: ', response);
-      setShortUrl(response.shortUrl);
+
+      const shortId = extractShortId(response.shortUrl);
+
+      const frontendShortUrl = `${window.location.origin}/short/${shortId}`;
+
+      setShortUrl(frontendShortUrl);
     } catch (err) {
       setError('Failed to shorten URL. \t' + (err as Error).message);
     }

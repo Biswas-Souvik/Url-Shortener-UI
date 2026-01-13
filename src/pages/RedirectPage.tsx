@@ -1,23 +1,14 @@
+import { API_BASE_URL } from '../config';
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { resolveShortUrl } from '../api/urlApi';
 
 export default function RedirectPage() {
   const { shortId } = useParams<{ shortId: string }>();
 
   useEffect(() => {
-    async function redirect() {
-      if (!shortId) return;
+    if (!shortId) return;
 
-      try {
-        const response = await resolveShortUrl(shortId);
-        window.location.href = response.longUrl;
-      } catch {
-        alert('Invalid or expired short URL');
-      }
-    }
-
-    redirect();
+    window.location.href = `${API_BASE_URL}/short/${shortId}`;
   }, [shortId]);
 
   return <p>Redirecting...</p>;
