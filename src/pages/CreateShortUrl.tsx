@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { getShortUrl } from '../api/urlApi';
 
 export default function CreateShortUrl() {
-  const [longUrl, setLongUrl] = useState('');
+  const [url, setUrl] = useState('');
   const [shortUrl, setShortUrl] = useState('');
   const [error, setError] = useState('');
 
@@ -10,17 +10,17 @@ export default function CreateShortUrl() {
     setError('');
     setShortUrl('');
 
-    if (!longUrl) {
+    if (!url) {
       setError('Please enter a URL');
       return;
     }
 
     try {
-      const response = await getShortUrl({ longUrl });
+      const response = await getShortUrl({ url });
       console.log('Short Url Resp: ', response);
       setShortUrl(response.shortUrl);
     } catch (err) {
-      setError('Failed to shorten URL' + (err as Error).message);
+      setError('Failed to shorten URL. \t' + (err as Error).message);
     }
   };
 
@@ -31,8 +31,8 @@ export default function CreateShortUrl() {
       <input
         type='text'
         placeholder='Enter long URL'
-        value={longUrl}
-        onChange={(e) => setLongUrl(e.target.value)}
+        value={url}
+        onChange={(e) => setUrl(e.target.value)}
         style={{ width: '400px' }}
       />
 
